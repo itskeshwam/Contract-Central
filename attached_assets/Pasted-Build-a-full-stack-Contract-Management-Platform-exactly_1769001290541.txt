@@ -1,0 +1,248 @@
+Build a full-stack Contract Management Platform exactly as specified below. Generate a monorepo with both backend and frontend and a complete README. This must be interview-grade and fully runnable.
+
+Tech Stack:
+
+Backend: Python + FastAPI
+
+Frontend: React + TypeScript (Vite)
+
+Database: SQLite
+
+APIs: REST
+
+Authentication: mocked user (no login)
+
+UI: simple, clean HTML/CSS
+
+Repo structure:
+
+/backend
+/frontend
+README.md
+
+
+──────────────── BACKEND ────────────────
+
+Use FastAPI + SQLAlchemy + SQLite.
+
+Models:
+
+Blueprint
+
+id
+
+name
+
+fields: list of Field
+
+Field
+
+id
+
+blueprint_id
+
+type: text | date | signature | checkbox
+
+label
+
+position_x
+
+position_y
+
+Contract
+
+id
+
+name
+
+blueprint_id
+
+status: created | approved | sent | signed | locked | revoked
+
+created_at
+
+ContractFieldValue
+
+id
+
+contract_id
+
+field_id
+
+value
+
+Lifecycle rules (must be enforced in backend only):
+
+Valid transitions:
+
+created → approved → sent → signed → locked
+created → revoked
+sent → revoked
+
+
+Rules:
+
+Invalid transitions return HTTP 400
+
+Locked contracts are immutable
+
+Revoked contracts cannot transition
+
+No frontend bypass logic
+
+Implement lifecycle as a backend state-machine.
+
+REST APIs:
+
+Blueprint:
+
+POST /blueprints
+
+GET /blueprints
+
+GET /blueprints/{id}
+
+DELETE /blueprints/{id}
+
+Contract:
+
+POST /contracts
+
+GET /contracts
+
+GET /contracts/{id}
+
+POST /contracts/{id}/transition
+
+All request/response validation must use Pydantic.
+Errors must be meaningful JSON messages.
+
+SQLite DB must auto-create tables on startup.
+
+Expose Swagger automatically using FastAPI.
+
+──────────────── FRONTEND ────────────────
+
+React + TypeScript + Vite.
+
+Pages:
+
+Blueprint Creation Page
+
+Create blueprint
+
+Add fields
+
+Choose type
+
+Set label
+
+Set position (simple grid or x/y)
+
+Contract Creation Page
+
+Select blueprint
+
+Dynamically render form
+
+Fill values
+
+Save contract
+
+Contract Dashboard
+Table columns:
+
+Contract name
+
+Blueprint name
+
+Status
+
+Created date
+
+Actions (view, change state)
+
+Grouping:
+
+Active
+
+Pending
+
+Signed
+
+Lifecycle UI:
+
+Only show valid transitions
+
+Disable invalid buttons
+
+Reflect backend state strictly
+
+Frontend must consume only backend APIs.
+No fake or hardcoded data.
+
+Use simple CSS. No UI frameworks.
+
+──────────────── README.md ────────────────
+
+Include:
+
+Setup Instructions
+
+How to run backend
+
+How to run frontend
+
+Architecture Overview
+
+Folder structure
+
+Backend design
+
+Frontend flow
+
+API Design Summary
+
+Endpoints
+
+Lifecycle enforcement explanation
+
+Database Schema Explanation
+
+Assumptions & Trade-offs
+
+SQLite for simplicity
+
+Mock auth
+
+Simple grid positioning
+
+Focus on correctness over visuals
+
+──────────────── RULES ────────────────
+
+No skipped backend logic
+
+No hardcoded lifecycle bypass
+
+Missing README = failure
+
+Backend correctness is priority over UI beauty
+
+Optional if easy:
+
+Basic Pytest tests
+
+Dockerfile
+
+Generate:
+
+Complete backend code
+
+Complete frontend code
+
+README.md
+
+App must run without modification
+
+This is an interview-grade system, not a demo. Enforce correctness and architecture discipline.
